@@ -11,7 +11,9 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>(() =>
+    localStorage.getItem("theme") === "dark" ? "dark" : "light",
+  );
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
