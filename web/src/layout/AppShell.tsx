@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
-import ThemeToggle from "../components/ThemeToggle";
+import Icon from "../components/Icon";
+import { useTheme } from "../theme/ThemeContext";
 
 export default function AppShell({
   controls,
@@ -11,6 +12,9 @@ export default function AppShell({
   error: string | null;
   children: ReactNode;
 }) {
+  const { theme, toggleTheme } = useTheme();
+  const themeLabel = theme === "dark" ? "Switch to day mode" : "Switch to night mode";
+
   return (
     <main className="app">
       <header className="header-row">
@@ -26,7 +30,15 @@ export default function AppShell({
           <NavLink to="/suggest">Suggest a database</NavLink>
         </nav>
         <div className="header-actions">
-          <ThemeToggle />
+          <button
+            type="button"
+            className="btn btn-icon"
+            onClick={toggleTheme}
+            aria-label={themeLabel}
+            title={themeLabel}
+          >
+            <Icon name={theme === "dark" ? "sun" : "moon"} />
+          </button>
           {controls}
         </div>
       </header>

@@ -5,6 +5,7 @@ import '@fontsource-variable/bricolage-grotesque'
 import './index.css'
 import App from './App.tsx'
 import AuthCallback from './auth/AuthCallback.tsx'
+import { ThemeProvider } from './theme/ThemeContext.tsx'
 
 const root = createRoot(document.getElementById('root')!)
 
@@ -13,9 +14,11 @@ if (window.location.pathname === '/callback') {
 } else {
   root.render(
     <StrictMode>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+      <ThemeProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </ThemeProvider>
     </StrictMode>,
   )
 }
