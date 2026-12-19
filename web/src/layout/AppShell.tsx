@@ -21,7 +21,7 @@ export default function AppShell({
         <h1>
           <Link to="/">PubTracker</Link>
         </h1>
-        <nav className="nav-links">
+        <nav className="nav-links"> 
           <NavLink to="/" end>
             Home
           </NavLink>
