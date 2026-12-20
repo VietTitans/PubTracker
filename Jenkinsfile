@@ -70,7 +70,9 @@ pipeline {
                 script {
                     // Excludes BrevoEmailSenderManualTest / PedroProviderManualTest, which hit real
                     // external services (Brevo email API, live PEDro site + headless browser).
-                    docker.image('mcr.microsoft.com/dotnet/sdk:10.0').inside('-v /var/run/docker.sock:/var/run/docker.sock') {
+                    // --add-host: Docker Desktop resolves host.docker.internal itself; plain Linux
+                    // does not, and TESTCONTAINERS_HOST_OVERRIDE points at that name.
+                    docker.image('mcr.microsoft.com/dotnet/sdk:10.0').inside('-v /var/run/docker.sock:/var/run/docker.sock --add-host=host.docker.internal:host-gateway') {
                         sh '''
                             dotnet test api/test/Test.csproj \
                                 --no-build -c Release \
