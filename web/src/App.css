@@ -851,7 +851,7 @@ textarea.text-input {
 }
 
 .feedback-page h2 {
-  font-size: 36px;
+  font-size: clamp(26px, 7vw, 36px);
   font-weight: 800;
   text-align: center;
 }
@@ -863,8 +863,8 @@ textarea.text-input {
 
 .feedback-types {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 12px);
   border: 0;
   margin: 0 0 16px;
   padding: 0;
@@ -874,7 +874,7 @@ textarea.text-input {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 14px;
+  padding: clamp(10px, 3vw, 14px);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -925,6 +925,40 @@ textarea.text-input {
 .feedback-thanks h3 {
   margin: 0;
   color: var(--text-h);
+}
+
+/* Phones: logo, title and actions share a row; the nav takes its own row below. */
+@media (max-width: 600px) {
+  .header-row {
+    column-gap: 10px;
+  }
+
+  .header-logo {
+    margin-block: 0;
+  }
+
+  .header-logo img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .header-title {
+    display: contents;
+  }
+
+  .header-row h1 {
+    margin-right: auto;
+  }
+
+  .header-row .nav-links {
+    order: 1;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+  }
+
+  .feedback-page {
+    margin-top: 0;
+  }
 }
 
 .suggestion-name {
