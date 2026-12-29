@@ -25,7 +25,9 @@ export default function AppShell({
         </Link>
         <div className="header-title">
           <h1>
-            <Link to="/">PubTracker</Link>
+            <Link to="/">
+              Pub<span className="brand-accent">Tracker</span>
+            </Link>
           </h1>
           <nav className="nav-links">
             <NavLink to="/" end>

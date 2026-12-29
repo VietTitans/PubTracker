@@ -7,8 +7,7 @@
   left: 50%;
   width: min(1120px, calc(100vw - 32px));
   transform: translateX(-50%);
-  margin-top: 16px;
-  padding: clamp(24px, 5vw, 64px);
+  padding: clamp(24px, 3vw, 36px) clamp(24px, 5vw, 64px);
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(24px, 4vw, 56px);
@@ -156,11 +155,6 @@
 
 .supported-databases-more {
   color: var(--text-dim);
-}
-
-.supported-databases-more a {
-  color: var(--accent);
-  font-weight: 700;
 }
 
 /* Example digest: mirrors the digest email's structure (see digestSample.ts). */

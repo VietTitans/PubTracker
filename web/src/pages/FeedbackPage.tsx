@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { submitFeedback } from "../api/client";
-import SignInPrompt from "./SignInPrompt";
 import { errorMessage } from "../lib/errorMessage";
 
 const TYPES = [
-  { value: "bug", label: "Bug" },
-  { value: "idea", label: "Idea" },
-  { value: "praise", label: "Praise" },
+  { value: "idea", label: "Idea", hint: "Something to add", placeholder: "What would you like PubTracker to do?" },
+  { value: "praise", label: "Praise", hint: "Something you like", placeholder: "What works well for you?" },
+  { value: "bug", label: "Bug", hint: "Something broke", placeholder: "What did you do, and what happened?" },
 ];
 
 export default function FeedbackPage({ isAuthenticated, onLogin }: { isAuthenticated: boolean; onLogin: () => void }) {
@@ -15,10 +14,6 @@ export default function FeedbackPage({ isAuthenticated, onLogin }: { isAuthentic
   const [isSending, setIsSending] = useState(false);
   const [isSent, setIsSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  if (!isAuthenticated) {
-    return <SignInPrompt what="leave feedback" onLogin={onLogin} />;
-  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -35,31 +30,59 @@ export default function FeedbackPage({ isAuthenticated, onLogin }: { isAuthentic
     }
   }
 
-  return (
-    <section className="card page-card">
-      <h2>Feedback</h2>
-      <p className="page-hint">Found a bug, have an idea, or something works well? Tell us.</p>
+  const typePicker = (
+    <fieldset className="feedback-types">
+      <legend className="field-label">Type</legend>
+      {TYPES.map((t) => (
+        <label key={t.value} className="feedback-type">
+          <input
+            type="radio"
+            name="feedback-type"
+            value={t.value}
+            checked={type === t.value}
+            onChange={() => setType(t.value)}
+          />
+          <strong>{t.label}</strong>
+          <span>{t.hint}</span>
+        </label>
+      ))}
+    </fieldset>
+  );
 
-      {error && (
-        <p className="alert" role="alert">
-          {error}
-        </p>
-      )}
-      {isSent && <p className="notice">Thanks, your feedback was sent.</p>}
+  function renderBody() {
+    if (!isAuthenticated) {
+      return (
+        <>
+          {typePicker}
+          <div className="card feedback-signin">
+            <p>Sign in to send feedback.</p>
+            <button type="button" className="btn btn-primary" onClick={onLogin}>
+              Sign in
+            </button>
+          </div>
+        </>
+      );
+    }
 
-      <form onSubmit={handleSubmit}>
-        <div className="form-field">
-          <label className="field-label" htmlFor="feedback-type">
-            Type
-          </label>
-          <select id="feedback-type" className="text-input" value={type} onChange={(e) => setType(e.target.value)}>
-            {TYPES.map((t) => (
-              <option key={t.value} value={t.value}>
-                {t.label}
-              </option>
-            ))}
-          </select>
+    if (isSent) {
+      return (
+        <div className="card feedback-thanks" role="status">
+          <h3>Thanks, your feedback was sent.</h3>
+          <button type="button" className="btn btn-ghost" onClick={() => setIsSent(false)}>
+            Send another
+          </button>
         </div>
+      );
+    }
+
+    return (
+      <form onSubmit={handleSubmit}>
+        {error && (
+          <p className="alert" role="alert">
+            {error}
+          </p>
+        )}
+        {typePicker}
 
         <div className="form-field">
           <label className="field-label" htmlFor="feedback-message">
@@ -70,11 +93,9 @@ export default function FeedbackPage({ isAuthenticated, onLogin }: { isAuthentic
             className="text-input"
             rows={6}
             maxLength={2000}
+            placeholder={TYPES.find((t) => t.value === type)?.placeholder}
             value={message}
-            onChange={(e) => {
-              setMessage(e.target.value);
-              setIsSent(false);
-            }}
+            onChange={(e) => setMessage(e.target.value)}
             required
           />
         </div>
@@ -83,6 +104,14 @@ export default function FeedbackPage({ isAuthenticated, onLogin }: { isAuthentic
           Send
         </button>
       </form>
+    );
+  }
+
+  return (
+    <section className="feedback-page">
+      <h2>Tell us what you think</h2>
+      <p className="feedback-intro">Found a bug or missing something? Let us know.</p>
+      {renderBody()}
     </section>
   );
 }
