@@ -707,6 +707,21 @@
   color: var(--text-h);
 }
 
+.header-logo {
+  display: flex;
+  margin-block: -14px;
+  margin-right: -8px;
+}
+
+/* Title and nav share a text baseline despite their different font sizes. */
+.header-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-right: auto;
+}
+
 .nav-links a.active {
   color: var(--accent);
   font-weight: 600;

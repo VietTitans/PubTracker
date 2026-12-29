@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import Icon from "../components/Icon";
 import { useTheme } from "../theme/ThemeContext";
+import symbol from "../assets/pubtracker-symbol.svg";
+import symbolDark from "../assets/pubtracker-symbol-dark.svg";
 
 export default function AppShell({
   controls,
@@ -18,17 +20,22 @@ export default function AppShell({
   return (
     <main className="app">
       <header className="header-row">
-        <h1>
-          <Link to="/">PubTracker</Link>
-        </h1>
-        <nav className="nav-links"> 
-          <NavLink to="/" end>
-            Home
-          </NavLink>
-          <NavLink to="/how-it-works">How it works</NavLink>
-          <NavLink to="/feedback">Feedback</NavLink>
-          <NavLink to="/suggest">Suggest a database</NavLink>
-        </nav>
+        <Link to="/" className="header-logo" tabIndex={-1} aria-hidden="true">
+          <img src={theme === "dark" ? symbolDark : symbol} alt="" width={60} height={60} />
+        </Link>
+        <div className="header-title">
+          <h1>
+            <Link to="/">PubTracker</Link>
+          </h1>
+          <nav className="nav-links">
+            <NavLink to="/" end>
+              Home
+            </NavLink>
+            <NavLink to="/how-it-works">How it works</NavLink>
+            <NavLink to="/feedback">Feedback</NavLink>
+            {/* <NavLink to="/suggest">Suggest a database</NavLink> */}
+          </nav>
+        </div>
         <div className="header-actions">
           <button
             type="button"
